@@ -28,7 +28,7 @@ async function main() {
   })
 }
 
-main().catch(error => {
+main().catch((error) => {
   console.error('Erro ao iniciar a API:', error)
   process.exitCode = 1
 })

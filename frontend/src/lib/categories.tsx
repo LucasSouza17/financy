@@ -1,7 +1,21 @@
 import {
-  BaggageClaim, BookOpen, BriefcaseBusiness, CarFront, Dumbbell, Gift,
-  HeartPulse, House, Mailbox, PawPrint, PiggyBank, ReceiptText, ShoppingCart,
-  Tag, Ticket, BriefcaseMedical, Utensils,
+  BaggageClaim,
+  BookOpen,
+  BriefcaseBusiness,
+  CarFront,
+  Dumbbell,
+  Gift,
+  HeartPulse,
+  House,
+  Mailbox,
+  PawPrint,
+  PiggyBank,
+  ReceiptText,
+  ShoppingCart,
+  Tag,
+  Ticket,
+  BriefcaseMedical,
+  Utensils,
 } from 'lucide-react'
 
 export const categoryIcons = {
@@ -24,9 +38,23 @@ export const categoryIcons = {
   tag: Tag,
 }
 
-export const colors = ['#16a34a', '#2563eb', '#9333ea', '#db2777', '#dc2626', '#ea580c', '#ca8a04']
+export const colors = [
+  '#16a34a',
+  '#2563eb',
+  '#9333ea',
+  '#db2777',
+  '#dc2626',
+  '#ea580c',
+  '#ca8a04',
+]
 
-export function CategoryIcon({ name, size = 16 }: { name: string; size?: number }) {
+export function CategoryIcon({
+  name,
+  size = 16,
+}: {
+  name: string
+  size?: number
+}) {
   const Icon = categoryIcons[name as keyof typeof categoryIcons] || Tag
   return <Icon size={size} />
 }

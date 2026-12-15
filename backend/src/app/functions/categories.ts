@@ -10,7 +10,10 @@ const categorySchema = z.object({
 })
 
 export function listCategories(userId: string) {
-  return prisma.category.findMany({ where: { userId }, orderBy: { name: 'asc' } })
+  return prisma.category.findMany({
+    where: { userId },
+    orderBy: { name: 'asc' },
+  })
 }
 
 export async function getOwnedCategory(id: string, userId: string) {
@@ -20,19 +23,33 @@ export async function getOwnedCategory(id: string, userId: string) {
 }
 
 export function createCategory(userId: string, input: unknown) {
-  return prisma.category.create({ data: { ...categorySchema.parse(input), userId } })
+  return prisma.category.create({
+    data: { ...categorySchema.parse(input), userId },
+  })
 }
 
-export async function updateCategory(userId: string, id: string, input: unknown) {
+export async function updateCategory(
+  userId: string,
+  id: string,
+  input: unknown,
+) {
   await getOwnedCategory(id, userId)
-  return prisma.category.update({ where: { id }, data: categorySchema.parse(input) })
+  return prisma.category.update({
+    where: { id },
+    data: categorySchema.parse(input),
+  })
 }
 
 export async function deleteCategory(userId: string, id: string) {
   await getOwnedCategory(id, userId)
-  const count = await prisma.transaction.count({ where: { categoryId: id, userId } })
+  const count = await prisma.transaction.count({
+    where: { categoryId: id, userId },
+  })
 
-  if (count) throw new GraphQLError('Exclua ou altere as transações desta categoria antes de removê-la.')
+  if (count)
+    throw new GraphQLError(
+      'Exclua ou altere as transações desta categoria antes de removê-la.',
+    )
 
   await prisma.category.delete({ where: { id } })
   return true

@@ -1,5 +1,8 @@
 export function formatMoney(value: number) {
-  return (value / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
+  return (value / 100).toLocaleString('pt-BR', {
+    style: 'currency',
+    currency: 'BRL',
+  })
 }
 
 export function formatDate(value: string) {

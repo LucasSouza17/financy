@@ -12,7 +12,12 @@ export function createContext(authorization?: string): Context {
 
   try {
     const payload = jwt.verify(token, env.JWT_SECRET)
-    return { userId: typeof payload === 'object' && typeof payload.sub === 'string' ? payload.sub : null }
+    return {
+      userId:
+        typeof payload === 'object' && typeof payload.sub === 'string'
+          ? payload.sub
+          : null,
+    }
   } catch {
     return { userId: null }
   }
