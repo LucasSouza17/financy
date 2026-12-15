@@ -34,10 +34,12 @@ export function DashboardPage({
   const monthItems = transactions.filter((item) =>
     item.date.startsWith(currentMonth),
   )
+
   const monthly = (type: Transaction['type']) =>
     monthItems
       .filter((item) => item.type === type)
       .reduce((sum, item) => sum + item.amount, 0)
+
   const summary = [
     {
       title: 'Saldo total',

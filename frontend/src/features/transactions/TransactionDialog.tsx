@@ -70,6 +70,7 @@ export function TransactionDialog({
       )
     },
   })
+
   async function save(values: TransactionForm) {
     try {
       setError('')

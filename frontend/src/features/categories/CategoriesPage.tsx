@@ -21,6 +21,7 @@ export function CategoriesPage({
 }: Props) {
   const count = (id: string) =>
     transactions.filter((item) => item.category.id === id).length
+
   const mostUsed = [...categories].sort((a, b) => count(b.id) - count(a.id))[0]
 
   return (

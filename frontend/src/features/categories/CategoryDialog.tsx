@@ -53,6 +53,7 @@ export function CategoryDialog({ item, token, onClose, onSaved }: Props) {
       )
     },
   })
+
   async function save(input: CategoryForm) {
     try {
       setError('')

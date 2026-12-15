@@ -61,6 +61,7 @@ export function AuthPage({
       })
     },
   })
+
   async function submit(values: AuthForm) {
     if (!isLogin && values.name.trim().length < 2) {
       setFieldError('name', { message: 'Informe seu nome completo.' })

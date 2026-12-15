@@ -22,6 +22,7 @@ export function useFinancy() {
   const query = useQuery({
     queryKey,
     enabled: Boolean(token),
+
     queryFn: () =>
       graphql<Data>(
         `query { me { id name email } categories { ${categoryFields} } transactions { ${transactionFields} } }`,
