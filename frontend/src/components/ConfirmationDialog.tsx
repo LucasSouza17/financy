@@ -1,5 +1,6 @@
 import { AlertTriangle, Trash2 } from 'lucide-react'
 import { Modal } from './Modal'
+import { Button } from './ui/button'
 
 interface ConfirmationDialogProps {
   title: string
@@ -21,11 +22,11 @@ export function ConfirmationDialog({ title, description, error, busy, onCancel, 
       {error && <p className="confirmation-error" role="alert">{error}</p>}
 
       <div className="confirmation-actions">
-        <button type="button" className="button outline" onClick={onCancel} disabled={busy} data-initial-focus>Cancelar</button>
-        <button type="button" className="button destructive" onClick={onConfirm} disabled={busy}>
+        <Button type="button" variant="outline" onClick={onCancel} disabled={busy} data-initial-focus>Cancelar</Button>
+        <Button type="button" variant="destructive" onClick={onConfirm} disabled={busy}>
           <Trash2 size={16} />
           {busy ? 'Excluindo...' : 'Sim, excluir'}
-        </button>
+        </Button>
       </div>
     </Modal>
   )
